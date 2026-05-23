@@ -659,8 +659,15 @@
       border: 4px solid var(--black);
       border-radius: 18px;
       box-shadow: var(--shadow-sm);
-      font-size: 30px;
       transform: rotate(-4deg);
+      overflow: hidden;
+    }
+
+    .project-icon img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      display: block;
     }
 
     .project-tag {
@@ -1167,7 +1174,9 @@
           >
             <div class="project-top">
               <div class="project-head">
-                <div class="project-icon">⏱</div>
+                <div class="project-icon">
+                  <img src="stopwatch.png" alt="Stopwatch icon" />
+                </div>
               </div>
               <div class="project-tag">Productivity Ad</div>
               <h3 class="project-title">Focus Timer</h3>
@@ -1193,7 +1202,9 @@
           >
             <div class="project-top">
               <div class="project-head">
-                <div class="project-icon">✦</div>
+                <div class="project-icon">
+                  <img src="star.png" alt="Star icon" />
+                </div>
               </div>
               <div class="project-tag">Browser Ad</div>
               <h3 class="project-title">GNTD</h3>
@@ -1219,7 +1230,9 @@
           >
             <div class="project-top">
               <div class="project-head">
-                <div class="project-icon">🗺</div>
+                <div class="project-icon">
+                  <img src="globe.png" alt="Globe icon" />
+                </div>
               </div>
               <div class="project-tag">Map Platform Ad</div>
               <h3 class="project-title">HantaAtlas</h3>
