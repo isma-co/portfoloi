@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <!--
+    Этот meta-тег делает сайт адаптивным.
+    Без него мобильные браузеры могут отображать страницу слишком маленькой.
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Akram Ismayilov — Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio of Akram Ismayilov featuring Focus Timer, GNTD and HantaAtlas."
+  />
+
+  <style>
+    /*
+      =========================================================
+      1) THEME VARIABLES
+      =========================================================
+
+      Стиль вдохновлен энергичной urban/anime UI эстетикой:
+      светлый фон, черно-желтые акценты, карточки, стикеры,
+      диагональные декоративные элементы и крупная типографика.
+
+      Важно: здесь нет ассетов, логотипов или прямого копирования из ZZZ.
+      Это самостоятельный дизайн с похожей энергией.
+    */
+    :root {
+      --bg: #f5f1e8;
+      --paper: #fffaf0;
+      --ink: #111111;
+      --muted: #5f5a52;
+
+      --yellow: #ffd51f;
+      --yellow-dark: #e8b900;
+      --orange: #ff7a1a;
+      --red: #ff3d3d;
+      --blue: #2d7dff;
+      --mint: #36d399;
+
+      --border: #111111;
+      --shadow: 8px 8px 0 #111111;
+      --shadow-small: 5px 5px 0 #111111;
+
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+
+      --container: 1160px;
+      --transition: 0.22s ease;
+    }
+
+    /*
+      Базовая нормализация.
+      box-sizing: border-box помогает проще контролировать размеры блоков.
+    */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 213, 31, 0.38), transparent 24%),
+        radial-gradient(circle at 88% 16%, rgba(45, 125, 255, 0.16), transparent 22%),
+        radial-gradient(circle at 54% 92%, rgba(255, 61, 61, 0.12), transparent 28%),
+        var(--bg);
+      line-height: 1.55;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /*
+      Декоративный pattern на фоне.
+      Он делает страницу похожей на постер/меню современного urban UI.
+    */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.24;
+      background-image:
+        linear-gradient(45deg, rgba(17,17,17,0.07) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(17,17,17,0.07) 25%, transparent 25%);
+      background-size: 26px 26px;
+      z-index: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 32px));
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /*
+      =========================================================
+      2) HEADER
+      =========================================================
+    */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(245, 241, 232, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 3px solid var(--border);
+    }
+
+    .header-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: -0.04em;
+    }
+
+    /*
+      Логотип-плашка: нарочито грубая форма + тень,
+      чтобы дизайн выглядел как графический стикер.
+    */
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      background: var(--yellow);
+      border: 3px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-small);
+      transform: rotate(-4deg);
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .brand-copy strong {
+      font-size: 15px;
+    }
+
+    .brand-copy span {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      padding: 9px 13px;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      background: var(--paper);
+      font-size: 13px;
+      font-weight: 850;
+      text-transform: uppercase;
+      box-shadow: 3px 3px 0 var(--border);
+      transition: var(--transition);
+    }
+
+    .nav a:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 var(--border);
+      background: var(--yellow);
+    }
+
+    /*
+      =========================================================
+      3) HERO SECTION
+      =========================================================
+    */
+    .hero {
+      padding: 82px 0 62px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 22px;
+      padding: 9px 13px;
+      background: var(--ink);
+      color: var(--yellow);
+      border-radius: 999px;
+      border: 3px solid var(--ink);
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transform: rotate(-1.5deg);
+    }
+
+    .hero-title {
+      max-width: 780px;
+      margin-bottom: 24px;
+      font-size: clamp(48px, 8.5vw, 104px);
+      line-height: 0.88;
+      letter-spacing: -0.085em;
+      text-transform: uppercase;
+    }
+
+    .title-highlight {
+      display: inline-block;
+      padding: 0 12px 8px;
+      background: var(--yellow);
+      border: 4px solid var(--border);
+      box-shadow: var(--shadow);
+      transform: rotate(-2deg);
+    }
+
+    .hero-subtitle {
+      max-width: 660px;
+      margin-bottom: 28px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 18px;
+      border: 3px solid var(--border);
+      border-radius: 16px;
+      font-weight: 950;
+      text-transform: uppercase;
+      box-shadow: var(--shadow-small);
+      transition: var(--transition);
+    }
+
+    .btn:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 8px 8px 0 var(--border);
+    }
+
+    .btn-primary {
+      background: var(--yellow);
+    }
+
+    .btn-secondary {
+      background: var(--paper);
+    }
+
+    /*
+      Правая карточка похожа на dashboard/poster panel.
+      clip-path создает диагональный угол для более динамичного вида.
+    */
+    .hero-panel {
+      position: relative;
+      min-height: 430px;
+      padding: 24px;
+      background: var(--paper);
+      border: 4px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      clip-path: polygon(0 0, 92% 0, 100% 8%, 100% 100%, 8% 100%, 0 92%);
+    }
+
+    .hero-panel::before {
+      content: "PORTFOLIO / LIVE";
+      position: absolute;
+      top: 28px;
+      right: -58px;
+      padding: 8px 72px;
+      background: var(--red);
+      color: #fff;
+      border: 3px solid var(--border);
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: 0.14em;
+      transform: rotate(28deg);
+    }
+
+    .panel-screen {
+      height: 100%;
+      min-height: 374px;
+      padding: 22px;
+      background:
+        linear-gradient(135deg, rgba(255, 213, 31, 0.36), transparent 34%),
+        linear-gradient(180deg, #ffffff, #fff4cf);
+      border: 3px solid var(--border);
+      border-radius: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /*
+      Маленькие декоративные фигуры внутри правой панели.
+      Они не влияют на контент, только создают визуальный ритм.
+    */
+    .shape {
+      position: absolute;
+      border: 3px solid var(--border);
+      z-index: 0;
+    }
+
+    .shape.one {
+      width: 110px;
+      height: 110px;
+      right: 24px;
+      bottom: 46px;
+      background: var(--blue);
+      border-radius: 28px;
+      transform: rotate(12deg);
+    }
+
+    .shape.two {
+      width: 86px;
+      height: 86px;
+      left: 26px;
+      bottom: 28px;
+      background: var(--red);
+      border-radius: 50%;
+    }
+
+    .shape.three {
+      width: 150px;
+      height: 40px;
+      right: 30px;
+      top: 110px;
+      background: var(--yellow);
+      transform: rotate(-10deg);
+    }
+
+    .panel-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .panel-label {
+      display: inline-flex;
+      margin-bottom: 18px;
+      padding: 8px 12px;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .panel-content h2 {
+      max-width: 330px;
+      margin-bottom: 16px;
+      font-size: 38px;
+      line-height: 0.95;
+      letter-spacing: -0.065em;
+      text-transform: uppercase;
+    }
+
+    .panel-content p {
+      max-width: 330px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .mini-stats {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 22px;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .mini-stat {
+      padding: 13px;
+      background: rgba(255, 250, 240, 0.9);
+      border: 3px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 var(--border);
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .mini-stat span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    /*
+      =========================================================
+      4) SECTION HEADERS
+      =========================================================
+    */
+    .section {
+      padding: 58px 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 26px;
+      margin-bottom: 28px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 6px 10px;
+      background: var(--blue);
+      color: #fff;
+      border: 3px solid var(--border);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 950;
+      text-transform: uppercase;
+      box-shadow: 3px 3px 0 var(--border);
+      transform: rotate(-1.5deg);
+    }
+
+    .section-title {
+      font-size: clamp(34px, 5vw, 62px);
+      line-height: 0.92;
+      letter-spacing: -0.075em;
+      text-transform: uppercase;
+    }
+
+    .section-desc {
+      max-width: 480px;
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 650;
+    }
+
+    /*
+      =========================================================
+      5) PROJECT CARDS
+      =========================================================
+    */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      position: relative;
+      min-height: 390px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--paper);
+      border: 4px solid var(--border);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translate(-5px, -5px) rotate(-0.5deg);
+      box-shadow: 13px 13px 0 var(--border);
+    }
+
+    /*
+      Цветная диагональная плашка вверху каждой карточки.
+      nth-child меняет цвет у разных карточек без дополнительных классов.
+    */
+    .project-card::before {
+      content: "";
+      position: absolute;
+      top: 18px;
+      right: -38px;
+      width: 150px;
+      height: 38px;
+      background: var(--yellow);
+      border: 3px solid var(--border);
+      transform: rotate(24deg);
+    }
+
+    .project-card:nth-child(2)::before {
+      background: var(--blue);
+    }
+
+    .project-card:nth-child(3)::before {
+      background: var(--red);
+    }
+
+    .project-top,
+    .project-bottom {
+      position: relative;
+      z-index: 1;
+    }
+
+    .project-icon {
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 22px;
+      background: var(--yellow);
+      border: 3px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-small);
+      font-size: 30px;
+      transform: rotate(-3deg);
+    }
+
+    .project-card:nth-child(2) .project-icon {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .project-card:nth-child(3) .project-icon {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .project-tag {
+      display: inline-flex;
+      margin-bottom: 15px;
+      padding: 7px 11px;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .project-title {
+      margin-bottom: 12px;
+      font-size: 27px;
+      line-height: 1;
+      letter-spacing: -0.055em;
+      text-transform: uppercase;
+    }
+
+    .project-text {
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 650;
+    }
+
+    .project-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .project-url {
+      max-width: 220px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      word-break: break-word;
+    }
+
+    .project-arrow {
+      flex: 0 0 auto;
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      background: var(--ink);
+      color: var(--yellow);
+      border-radius: 16px;
+      font-size: 22px;
+      font-weight: 950;
+    }
+
+    /*
+      =========================================================
+      6) ABOUT SECTION
+      =========================================================
+    */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 20px;
+    }
+
+    .info-card {
+      padding: 26px;
+      background: var(--paper);
+      border: 4px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .info-card h3 {
+      margin-bottom: 14px;
+      font-size: 29px;
+      line-height: 1;
+      letter-spacing: -0.06em;
+      text-transform: uppercase;
+    }
+
+    .info-card p {
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .skills span {
+      padding: 9px 12px;
+      background: var(--yellow);
+      border: 3px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 3px 3px 0 var(--border);
+      font-size: 13px;
+      font-weight: 950;
+      text-transform: uppercase;
+    }
+
+    .skills span:nth-child(3n + 2) {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .skills span:nth-child(3n + 3) {
+      background: var(--red);
+      color: #fff;
+    }
+
+    /*
+      =========================================================
+      7) FOOTER
+      =========================================================
+    */
+    .footer {
+      margin-top: 48px;
+      padding: 30px 0 48px;
+      border-top: 4px solid var(--border);
+      background: rgba(255, 250, 240, 0.5);
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-text {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      padding: 8px 11px;
+      background: var(--paper);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 950;
+      text-transform: uppercase;
+      box-shadow: 3px 3px 0 var(--border);
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      background: var(--yellow);
+      transform: translate(-2px, -2px);
+    }
+
+    /*
+      =========================================================
+      8) RESPONSIVE DESIGN
+      =========================================================
+
+      На планшетах и телефонах сетки становятся одноколоночными.
+      Это важно для GitHub Pages, потому что сайт могут открывать с телефона.
+    */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .projects-grid,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .hero-panel {
+        min-height: 380px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(100% - 22px, var(--container));
+      }
+
+      .header-inner {
+        min-height: auto;
+        padding: 14px 0;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav {
+        width: 100%;
+      }
+
+      .nav a {
+        flex: 1;
+        text-align: center;
+      }
+
+      .hero {
+        padding: 54px 0 38px;
+      }
+
+      .title-highlight {
+        box-shadow: 5px 5px 0 var(--border);
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .mini-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-panel {
+        min-height: 520px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!--
+    HEADER:
+    Верхнее меню с именем и быстрыми ссылками по странице.
+  -->
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Go to portfolio home">
+        <div class="brand-mark">A</div>
+        <div class="brand-copy">
+          <strong>Akram Ismayilov</strong>
+          <span>Product Builder</span>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="mailto:akram.ismayilov13@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!--
+      HERO:
+      Первый экран сайта. Здесь нужно сразу показать, кто ты и что ты делаешь.
+    -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Live Projects / Web Apps / Extensions</div>
+
+          <h1 class="hero-title">
+            Digital<br />
+            <span class="title-highlight">Portfolio</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            I build practical web products, browser tools and interactive platforms.
+            This portfolio collects my live projects in one bold urban-style page.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">View Projects</a>
+            <a class="btn btn-secondary" href="mailto:akram.ismayilov13@gmail.com">Contact Me</a>
+          </div>
+        </div>
+
+        <!--
+          Декоративная панель справа.
+          Она работает как визуальный постер и делает сайт менее скучным.
+        -->
+        <aside class="hero-panel" aria-label="Portfolio overview panel">
+          <div class="panel-screen">
+            <span class="shape one"></span>
+            <span class="shape two"></span>
+            <span class="shape three"></span>
+
+            <div class="panel-content">
+              <span class="panel-label">Status: Online</span>
+              <h2>Building useful digital tools.</h2>
+              <p>
+                Focused on clean interfaces, strong product ideas and fast execution.
+              </p>
+            </div>
+
+            <div class="mini-stats">
+              <div class="mini-stat">
+                <strong>3</strong>
+                <span>Projects</span>
+              </div>
+              <div class="mini-stat">
+                <strong>Web</strong>
+                <span>Products</span>
+              </div>
+              <div class="mini-stat">
+                <strong>UI</strong>
+                <span>Focused</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!--
+      PROJECTS:
+      Основные проекты. Каждая карточка полностью кликабельна.
+    -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Selected Work</span>
+            <h2 class="section-title">Projects</h2>
+          </div>
+
+          <p class="section-desc">
+            These are the main live websites and products I am building and maintaining.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: Focus Timer -->
+          <a
+            class="project-card"
+            href="https://focustimer.eu/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Focus Timer"
+          >
+            <div class="project-top">
+              <div class="project-icon">⏱</div>
+              <div class="project-tag">Productivity</div>
+              <h3 class="project-title">Focus Timer</h3>
+              <p class="project-text">
+                A productivity tool for focus sessions, time management and structured work.
+              </p>
+            </div>
+
+            <div class="project-bottom">
+              <span class="project-url">https://focustimer.eu/</span>
+              <span class="project-arrow">↗</span>
+            </div>
+          </a>
+
+          <!-- Project 2: GNTD -->
+          <a
+            class="project-card"
+            href="https://gntd.us/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Glass New Tab Dashboard"
+          >
+            <div class="project-top">
+              <div class="project-icon">✦</div>
+              <div class="project-tag">Browser Extension</div>
+              <h3 class="project-title">GNTD</h3>
+              <p class="project-text">
+                Glass New Tab Dashboard — a customizable new tab experience with widgets,
+                notes, bookmarks and wallpapers.
+              </p>
+            </div>
+
+            <div class="project-bottom">
+              <span class="project-url">https://gntd.us/</span>
+              <span class="project-arrow">↗</span>
+            </div>
+          </a>
+
+          <!-- Project 3: HantaAtlas -->
+          <a
+            class="project-card"
+            href="https://hantaatlas.com/map/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open HantaAtlas map"
+          >
+            <div class="project-top">
+              <div class="project-icon">🗺</div>
+              <div class="project-tag">Interactive Map</div>
+              <h3 class="project-title">HantaAtlas</h3>
+              <p class="project-text">
+                An interactive map platform for visualizing regional hantavirus-related information.
+              </p>
+            </div>
+
+            <div class="project-bottom">
+              <span class="project-url">https://hantaatlas.com/map/</span>
+              <span class="project-arrow">↗</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      ABOUT:
+      Краткий блок о тебе и о том, в каких направлениях ты работаешь.
+    -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Profile</span>
+            <h2 class="section-title">About</h2>
+          </div>
+
+          <p class="section-desc">
+            A quick overview of my product direction and the type of projects I like to build.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="info-card">
+            <h3>Who I Am</h3>
+            <p>
+              I am Akram Ismayilov — an independent builder focused on web products,
+              browser tools and useful digital interfaces.
+            </p>
+            <p>
+              I like building projects that combine visual style, practical features
+              and real user value.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3>What I Build</h3>
+            <p>
+              My work is centered around practical online tools, product design and fast iteration.
+            </p>
+
+            <div class="skills">
+              <span>Web Apps</span>
+              <span>Browser Extensions</span>
+              <span>Frontend UI</span>
+              <span>Product Design</span>
+              <span>Dashboards</span>
+              <span>Interactive Maps</span>
+              <span>Productivity Tools</span>
+              <span>Independent Projects</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!--
+    FOOTER:
+    Нижняя часть сайта. Год подставляется автоматически через JavaScript.
+  -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-text">
+        © <span id="current-year"></span> Akram Ismayilov — Portfolio for GitHub Pages
+      </div>
+
+      <div class="footer-links">
+        <a href="https://focustimer.eu/" target="_blank" rel="noopener noreferrer">Focus Timer</a>
+        <a href="https://gntd.us/" target="_blank" rel="noopener noreferrer">GNTD</a>
+        <a href="https://hantaatlas.com/map/" target="_blank" rel="noopener noreferrer">HantaAtlas</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /*
+      Автоматически вставляем текущий год в footer.
+      Так не нужно каждый год вручную менять текст внизу сайта.
+    */
+    const currentYearElement = document.getElementById("current-year");
+    const currentYear = new Date().getFullYear();
+
+    currentYearElement.textContent = currentYear;
+  </script>
+</body>
+</html>
