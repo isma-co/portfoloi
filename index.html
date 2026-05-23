@@ -387,13 +387,21 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: flex-start;
+      padding-left: 70px;
     }
 
     .side-kicker {
+      display: inline-flex;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--black);
+      color: var(--white);
+      border: 2px solid rgba(255, 255, 255, 0.32);
       font-size: 20px;
       font-weight: 950;
       text-transform: uppercase;
       letter-spacing: -0.03em;
+      text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45);
     }
 
     /*
@@ -414,11 +422,18 @@
     }
 
     .side-copy {
-      max-width: 270px;
-      margin-top: 18px;
-      color: rgba(255,255,255,0.72);
+      max-width: 310px;
+      margin-top: 22px;
+      padding: 14px 16px;
+      color: var(--black);
+      background: rgba(255, 255, 255, 0.92);
+      border: 3px solid var(--black);
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 850;
+      position: relative;
+      z-index: 4;
     }
 
     .hero-ad-banner {
